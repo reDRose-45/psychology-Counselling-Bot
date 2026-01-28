@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>reDRose</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff0033">
+    <!-- Using Google Fonts: Outfit for a modern, clean look -->
+</head>
+
+<body>
+
+    <!-- Background Elements -->
+    <div class="cyber-grid"></div>
+    <div class="background-glow"></div>
+    <canvas id="physics-canvas"></canvas> <!-- Physics Engine Layer -->
+
+    <!-- HUD Decoration Layers -->
+    <div class="hud-overlay">
+        <!-- Lines removed as requested -->
+        <div class="hud-gear left"></div>
+    </div>
+
+    <!-- 1. Name Entry Modal -->
+    <div id="name-modal" class="modal active">
+        <div class="modal-content mech-card">
+            <div class="corner t-l"></div>
+            <div class="corner t-r"></div>
+            <div class="corner b-l"></div>
+            <div class="corner b-r"></div>
+
+            <h1 class="logo-text">RED ROSE <span class="mech-accent">VILEN</span></h1>
+            <p class="subtitle">Your Psyc</p>
+            <div class="input-group">
+                <input type="text" id="user-name-input" placeholder="Enter your name to begin..." autocomplete="off">
+                <button id="enter-btn" class="neon-btn">Enter <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- 1b. Brain Security Modal -->
+    <div id="brain-lock-modal" class="modal hidden">
+        <div class="modal-content mech-card"
+            style="border-color: #00ffcc; box-shadow: 0 0 60px rgba(0, 255, 204, 0.3);">
+            <div class="corner t-l" style="border-color: #00ffcc;"></div>
+            <div class="corner t-r" style="border-color: #00ffcc;"></div>
+            <div class="corner b-l" style="border-color: #00ffcc;"></div>
+            <div class="corner b-r" style="border-color: #00ffcc;"></div>
+
+            <h1 class="logo-text" style="border-color: #00ffcc; color: #00ffcc;">SECURITY <span
+                    style="color: white;">CHECK</span></h1>
+            <p class="subtitle" style="color: #00ffcc;">Restricted Access</p>
+            <div class="input-group">
+                <input type="password" id="brain-password-input" placeholder="Enter Passkey..."
+                    style="border-color: #00ffcc; color: #00ffcc; box-shadow: inset 0 0 10px rgba(0, 255, 204, 0.2);">
+                <button id="unlock-brain-btn" class="neon-btn"
+                    style="background: rgba(0,255,204,0.2); border-color: #00ffcc; color: #00ffcc;">
+                    UNLOCK <i class="fas fa-lock-open"></i>
+                </button>
+                <button id="cancel-lock-btn" class="text-btn"
+                    style="background:none; border:none; color: #888; cursor:pointer; margin-top:10px;">CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Main Dashboard -->
+    <div id="dashboard" class="screen hidden">
+        <header class="app-header">
+            <h2 class="welcome-text">Hello, <span id="display-name" class="accent">User</span></h2>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <button id="switch-user-btn"
+                    style="background: none; border: 1px solid #333; color: #888; padding: 5px 10px; font-family: inherit; cursor: pointer; font-size: 0.8rem;">SWITCH
+                    USER</button>
+                <div class="profile-icon"><i class="fas fa-user-circle"></i></div>
+            </div>
+        </header>
+
+        <section class="selection-area">
+            <h3>Choose Your Path</h3>
+            <div class="categories-grid">
+                <!-- Academic Section -->
+                <div class="category-card" data-category="class-1-5">
+                    <i class="fas fa-shapes"></i>
+                    <span>Classes 1-5</span>
+                </div>
+                <div class="category-card" data-category="class-6-8">
+                    <i class="fas fa-book-open"></i>
+                    <span>Classes 6-8</span>
+                </div>
+                <div class="category-card" data-category="class-9-10">
+                    <i class="fas fa-flask"></i>
+                    <span>Classes 9-10</span>
+                </div>
+                <div class="category-card" data-category="class-11-12">
+                    <i class="fas fa-atom"></i>
+                    <span>Classes 11-12</span>
+                </div>
+                <div class="category-card" data-category="graduation">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>Graduation</span>
+                </div>
+
+                <!-- Filled Box (New) -->
+                <div class="category-card" data-category="study-abroad">
+                    <i class="fas fa-plane-departure"></i>
+                    <span>Study Abroad</span>
+                </div>
+
+                <!-- Special Support -->
+                <div class="category-card highlight-card" data-category="academic-support">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <span>Academic Bounce Back</span>
+                    <small>For repeats/challenges</small>
+                </div>
+
+                <!-- Life Counselling -->
+                <div class="category-card" data-category="career">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Career Guidance</span>
+                </div>
+                <div class="category-card" data-category="relationship">
+                    <i class="fas fa-heart"></i>
+                    <span>Relationships</span>
+                </div>
+                <!-- Filled Gap 1 -->
+                <div class="category-card" data-category="mental-health">
+                    <i class="fas fa-medkit"></i>
+                    <span>Mental Wellness</span>
+                </div>
+
+                <!-- Personal Growth -->
+                <div class="category-card" data-category="personal-growth">
+                    <i class="fas fa-brain"></i>
+                    <span>Personal Growth</span>
+                </div>
+
+                <!-- Brain 1: User Memory -->
+                <div class="category-card" id="user-brain-card"
+                    style="border-color: #00ffcc; background: rgba(0, 255, 204, 0.05);">
+                    <i class="fas fa-user-memory" style="color: #00ffcc;"></i>
+                    <!-- FontAwesome 6 icon check? or use microchip -->
+                    <i class="fas fa-brain" style="color: #00ffcc;"></i>
+                    <span style="color: #00ffcc;">My Memories</span>
+                </div>
+
+                <!-- Brain 2: Developer Core -->
+                <div class="category-card" id="dev-brain-card"
+                    style="border-color: #ff0033; background: rgba(255, 0, 51, 0.05);">
+                    <i class="fas fa-database" style="color: #ff0033;"></i>
+                    <span style="color: #ff0033;">Dev Core</span>
+                    <small style="color: #b3b3b3;">Locked</small>
+                </div>
+
+                <!-- Filled Gap 2 -->
+                <div class="category-card" data-category="extracurricular">
+                    <i class="fas fa-guitar"></i>
+                    <span>Hobbies & Talent</span>
+                </div>
+
+                <!-- Filled Last Box -->
+                <div class="category-card" data-category="financial-literacy">
+                    <i class="fas fa-coins"></i>
+                    <span>Money & Finance</span>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="app-footer"
+            style="display: flex; flex-direction: column !important; align-items: center; justify-content: center; gap: 10px;">
+            <p style="margin: 0;">Made by Vipul Dhanaker & Dhruv</p>
+            <p style="font-size: 0.8rem; opacity: 0.7; margin: 0;">&copy; 2026 Red Rose AI</p>
+        </footer>
+    </div>
+
+    <!-- 2b. Sub-Option Selection (New) -->
+    <div id="sub-options-screen" class="screen hidden">
+        <header class="app-header">
+            <button id="sub-back-btn" class="icon-btn"><i class="fas fa-arrow-left"></i></button>
+            <h3 id="sub-title">Select Topic</h3>
+            <div class="settings-icon"><i class="fas fa-sliders-h"></i></div>
+        </header>
+
+        <section class="selection-area">
+            <h2 class="prompt-text">What specific help do you need?</h2>
+            <div class="options-list" id="options-list">
+                <!-- Dynamic Options injected here -->
+            </div>
+        </section>
+    </div>
+
+    <!-- 2c. Brain (Memory) Screen -->
+    <div id="brain-screen" class="screen hidden">
+        <header class="app-header">
+            <button id="brain-back-btn" class="icon-btn"><i class="fas fa-arrow-left"></i></button>
+            <h3 id="brain-title">Neural Archives</h3>
+            <div class="settings-icon"><i class="fas fa-brain"></i></div>
+        </header>
+
+        <section class="selection-area">
+            <div id="memory-list" class="options-list">
+                <!-- Saved Memories injected here -->
+                <p class="prompt-text">No memories saved yet.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- 3. Chat Interface -->
+    <div id="chat-interface" class="screen hidden">
+        <header class="chat-header">
+            <button id="back-btn" class="icon-btn"><i class="fas fa-arrow-left"></i></button>
+            <h3 id="chat-title">Counselling Session</h3>
+            <div class="header-actions" style="display: flex; gap: 10px;">
+                <button id="save-memory-btn" class="icon-btn" title="Save to Brain"><i class="fas fa-save"></i></button>
+                <div class="settings-icon"><i class="fas fa-cog"></i></div>
+            </div>
+        </header>
+
+        <div class="chat-container">
+            <div class="chat-box" id="chat-box">
+                <div class="message ai-message">
+                    <div class="avatar"><i class="fas fa-robot"></i></div>
+                    <div class="text">Hello! I'm Red Rose. How can I help you with <span id="current-topic">this
+                            topic</span> today?</div>
+                </div>
+                <!-- Messages will appear here -->
+            </div>
+
+            <div class="input-area glass-panel">
+                <!-- Hidden File Input -->
+                <input type="file" id="file-upload" class="hidden" accept="image/*,.pdf,.doc,.docx">
+
+                <div class="message-input-wrapper">
+                    <!-- Attachment Button -->
+                    <label for="file-upload" class="attach-btn" title="Upload File">
+                        <i class="fas fa-paperclip"></i>
+                    </label>
+
+                    <input type="text" id="user-message" placeholder="Type your concern...">
+                    <button id="send-btn" class="send-btn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="Red Rose Chat Brain/brain.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
